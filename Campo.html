@@ -9166,4 +9166,22 @@ const _ra486=repAbrir;repAbrir=window.repAbrir=function(){const r=_ra486.apply(t
  try{if(typeof inicioRolPaso=='function')inicioRolPaso('v530 modo consulta',function(){ciclo();});}catch(e){}
  setTimeout(()=>{try{if(esConsulta()&&typeof registros=='function'){const r=registros();const ok=r.filter(permitido);if(ok.length!==r.length){W.setRegistros(ok);try{nReg();}catch(e){}}}}catch(e){}},2500);
 })();
+</script><script>
+// v531 (3-dic-2026): ESTA DIRECCIÓN QUEDÓ CONGELADA. La app de PMS BTS Campo se mudó a https://pms-campo.github.io/ .
+// Esta página sigue siendo la app (para que quien tenga registros sin enviar los pueda mandar desde aquí: el celular los guarda por dirección),
+// pero ya no recibe datos nuevos. Arriba queda una franja con el aviso y el botón «Ir a la app nueva».
+(function(){try{
+ var NUEVA='https://pms-campo.github.io/Campo.html';
+ function pendientes(){try{if(typeof registros==='function')return (registros()||[]).length;}catch(e){}return 0;}
+ function franja(){try{if(!document.body)return;var f=document.getElementById('v531mudanza');
+  if(!f){f=document.createElement('div');f.id='v531mudanza';
+   f.style.cssText='position:fixed;left:0;right:0;top:0;z-index:2147483600;background:#b71c1c;color:#fff;font:600 13px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));display:flex;gap:8px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.35)';
+   document.body.appendChild(f);}
+  var n=pendientes();
+  var txt='⚠ La app cambió de dirección: <b>pms-campo.github.io</b>. '+(n?('Tiene <b>'+n+'</b> registro(s) sin enviar: envíelos primero aquí con «📝 Campo: por enviar» y después pase a la app nueva.'):'Esta dirección ya no se actualiza.');
+  var html='<span style="flex:1;min-width:0;line-height:1.3">'+txt+'</span><a href="'+NUEVA+location.hash+'" style="background:#fff;color:#b71c1c;border-radius:18px;padding:8px 12px;font-weight:bold;text-decoration:none;white-space:nowrap">Ir a la app nueva →</a>';
+  if(f.getAttribute('data-n')!==String(n)){f.innerHTML=html;f.setAttribute('data-n',String(n));}}catch(e){}}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',franja);else franja();
+ setInterval(franja,2000);
+}catch(e){}})();
 </script></body></html>
